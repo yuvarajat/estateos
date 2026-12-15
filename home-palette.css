@@ -1,0 +1,141 @@
+/* Yuvathy's light palette, applied to the EstateOS landing page. */
+.home-page {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #161a34;
+    --ink-soft: #393f58;
+    --muted: #4e566e;
+    --line: #dedfeb;
+    --green: #4935bc;
+    --green-deep: #3c269f;
+    --gold: #543bb1;
+    --home-surface: #fff;
+    --home-soft: #f7f7fe;
+    --home-lavender: #eee9ff;
+    --home-cyan: #e5f7fb;
+    --home-rim: #b9afe7;
+    --shadow: 0 16px 38px #29265d12;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.home-page .hero {
+    background: radial-gradient(ellipse at 94% 65%, #e6d8ff, transparent 58%),
+                radial-gradient(ellipse at 18% 110%, #d9f4fa, transparent 54%),
+                linear-gradient(180deg, var(--paper), #f8f7ff);
+}
+
+.home-page .hero h1 { font-weight: 700; }
+.home-page .hero h1 em { color: var(--gold); }
+.home-page .hero-intro, .home-page .trust-row, .home-page .main-nav a { color: var(--muted); }
+.home-page :is(.section-heading h2, .compact-capabilities h2, .questions-layout h2, .contact h2) { font-weight: 650; }
+.home-page .kicker { color: var(--gold); background: var(--home-lavender); }
+.home-page .skip-link { background: var(--green); color: white; }
+.home-page :focus-visible { outline-color: var(--green); }
+.home-page .nav-wrap { background: #ffffffed; border-color: var(--line); box-shadow: 0 8px 32px #29265d10; }
+.home-page .logo .estateos-wordmark { color: var(--ink); }
+.home-page .logo .estateos-wordmark > span { color: var(--green); }
+
+.home-page :is(.button, .pricing-button) {
+    background: var(--green);
+    color: white;
+    box-shadow: none;
+}
+
+.home-page .cta-arrow { background: #ffffff24; }
+.home-page .quiet-link { color: var(--green); border-color: var(--home-rim); }
+
+.home-page .preview-shell {
+    background: linear-gradient(140deg, #ffffffbd, var(--home-cyan) 56%, var(--home-lavender));
+    border-color: white;
+    box-shadow: 0 24px 58px #4a368b26;
+}
+
+.home-page .preview-shell::before {
+    background: radial-gradient(ellipse, #a9e6ef80, #bca8ef50 53%, transparent 72%);
+}
+
+.home-page :is(.product-window, .metric-grid article, .day-list) { background: var(--home-surface); border-color: var(--line); }
+.home-page :is(.window-top, .window-nav, .date-chip, .inventory-preview, .day-list) { background: var(--home-soft); border-color: var(--line); }
+.home-page :is(.window-tools span, .day-task + .day-task) { border-color: var(--line); }
+.home-page .window-nav i { background: #d6cdee; }
+.home-page .window-nav i.active, .home-page .live-dot::before { background: var(--green); }
+.home-page :is(.preview-caption, .preview-note, .task-time, .day-task p, .metric-grid small) { color: var(--muted); }
+.home-page .task-type { background: var(--home-cyan); color: #235869; }
+.home-page .task-type.lilac { background: var(--home-lavender); color: var(--gold); }
+
+.home-page .value-strip { background: var(--home-surface); border-color: var(--line); }
+.home-page .value-grid p { color: var(--muted); }
+.home-page :is(.value-grid div span, .feature-number, .plan-icon) { color: var(--green); }
+.home-page :is(.feature, .feature-wide, .pricing-card) {
+    border: 1px solid var(--line);
+    outline: 1px solid transparent;
+    background: var(--home-surface);
+    box-shadow: var(--shadow);
+}
+
+.home-page .feature-wide { background: linear-gradient(125deg, var(--home-surface), var(--home-soft)); }
+.home-page .feature-dark { background: var(--home-lavender); color: var(--ink); }
+.home-page :is(.feature p, .compact-intro, .capability-note, .questions-intro, .integration-options, .enterprise-integration-note) { color: var(--muted); }
+.home-page .inventory-toolbar i { background: var(--green); }
+.home-page .inventory-toolbar span { background: var(--home-lavender); }
+.home-page .property-row { background: transparent; border-color: var(--line); }
+.home-page .property-row.active { background: var(--home-lavender); }
+.home-page .property-row em { color: #235869; background: var(--home-cyan); }
+
+.home-page .capabilities { background: var(--home-soft); border-block: 1px solid var(--line); }
+.home-page .question-list details { border-color: var(--line); }
+.home-page .question-list details > p { color: var(--muted); }
+.home-page :is(.question-list, .plan-includes) summary::after { color: var(--green); }
+
+.home-page .pricing { background: linear-gradient(125deg, var(--home-cyan), #f8f7ff 52%, var(--home-lavender)); }
+.home-page .pricing::before { content: none; }
+.home-page .pricing-card-featured { background: #f3efff; border-color: var(--home-rim); }
+.home-page .pricing-card-featured::before { background: var(--green); }
+.home-page :is(.plan-icon, .plan-status) { background: var(--home-lavender); border-color: var(--line); }
+.home-page .plan-summary span { background: var(--home-soft); border-radius: .375rem; }
+.home-page :is(.plan-status, .plan-summary span, .plan-includes summary, .pricing-footnote) { color: var(--muted); }
+.home-page .plan-includes li::before { color: var(--green); }
+.home-page .plan-summary span::before { background: var(--green); box-shadow: none; }
+.home-page .pricing-footnote { font-size: .8125rem; }
+
+.home-page .contact-card {
+    background: linear-gradient(140deg, var(--home-lavender), var(--home-soft) 60%, var(--home-cyan));
+    border: 1px solid var(--line);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+}
+
+.home-page :is(.contact-intro > p:not(.kicker), .contact-channel span, .form-heading p, .form-field label, .form-privacy) { color: var(--muted); }
+.home-page :is(.contact-channel, .demo-form) { background: var(--home-surface); border-color: var(--line); }
+.home-page .demo-form input { background: var(--home-soft); border-color: var(--line); color: var(--ink); }
+.home-page .demo-form input::placeholder { color: var(--muted); opacity: .85; }
+.home-page .demo-form input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #4935bc25; }
+.home-page .demo-form input:user-invalid { border-color: #b42336; }
+.home-page :is(.form-privacy a, .form-status, .demo-form.plan-selected #demo-form-title) { color: var(--green); }
+.home-page .demo-form.plan-selected { border-color: var(--green); }
+
+.home-page .site-footer { background: var(--home-soft); border-color: var(--line); color: var(--muted); }
+.home-page .footer-bottom { border-color: var(--line); }
+.home-page :is(.footer-company strong, .footer-links h2, .footer-links a:hover) { color: var(--ink); }
+.home-page :is(.footer-company, .footer-bottom a) { color: var(--green); }
+.home-page :is(.footer-company, .footer-bottom a):hover { color: var(--green-deep); }
+.home-page .pricing-card:focus-within { outline-color: var(--home-rim); }
+
+@media (hover: hover) and (pointer: fine) {
+    .home-page :is(.button, .pricing-button):hover { background: var(--green-deep); color: white; }
+    .home-page .contact-channel:hover { background: var(--home-soft); border-color: var(--home-rim); }
+    .home-page .pricing-card:hover { outline-color: var(--home-rim); }
+}
+
+@media (max-width: 860px) {
+    .home-page .main-nav { background: var(--home-surface); border-color: var(--line); }
+}
+
+@media (max-width: 420px) {
+    .marketing-page.home-page .hero h1 { font-size: clamp(1.8125rem, 9.25vw, 2.375rem); }
+}
+
+@media (min-width: 861px) {
+    .marketing-page.home-page .hero h1 { font-size: clamp(2.25rem, 4.35vw, 3.875rem); }
+}

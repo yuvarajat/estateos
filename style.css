@@ -234,6 +234,7 @@ button { color: inherit; font: inherit; }
 .footer-bottom { display: flex; justify-content: space-between; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; }
 .footer-bottom a { color: rgba(255,255,255,.82); transition: color .2s; }
 .footer-bottom a:hover { color: #67e8f9; }
+.footer-bottom .footer-credit { text-decoration: underline; text-underline-offset: .24em; }
 
 
 

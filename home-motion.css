@@ -18,14 +18,12 @@
 }
 
 @media (max-width: 380px) {
-    .home-page .hero h1 { font-size: clamp(2rem, 10vw, 2.3125rem); }
     .home-page .day-task { grid-template-columns: 29px minmax(0, 1fr); }
     .home-page .task-type { display: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
     .home-page .question-list summary:hover { color: var(--green); }
-    .home-page .pricing-card:focus-within, .home-page .pricing-card:hover { outline-color: #00b4d855; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
