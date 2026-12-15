@@ -1,7 +1,7 @@
 (() => {
     const key = "estateos-theme";
     const systemTheme = matchMedia("(prefers-color-scheme: dark)");
-    const darkPalette = document.getElementById("home-dark-palette");
+    const darkPalette = document.getElementById("dark-palette");
     const themeColor = document.querySelector('meta[name="theme-color"]');
     let preference = "system";
     let select;
@@ -40,7 +40,7 @@
     });
 
     document.addEventListener("DOMContentLoaded", () => {
-        select = document.getElementById("home-theme");
+        select = document.getElementById("site-theme");
         select.value = preference;
         select.closest("label").hidden = false;
         select.addEventListener("change", () => {

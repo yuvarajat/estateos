@@ -1,7 +1,7 @@
 /* Matches Yuvathy's navy, lavender and cyan dark palette. */
 :root { color-scheme: dark; }
 
-.home-page {
+.marketing-page {
     color-scheme: dark;
     --paper: #111426;
     --ink: #f5f3ff;
