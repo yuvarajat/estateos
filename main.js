@@ -33,7 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
     syncNavigation();
     // Only breakpoint changes reset the menu; mobile browser chrome also resizes the viewport.
     mobileNavigation.addEventListener("change", syncNavigation);
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || menuButton?.getAttribute("aria-expanded") !== "true") return;
+        closeMenu();
+        menuButton.focus();
+    });
 
     // Open deep-linked topics before native anchor scrolling (including links from other pages).
     const openLinkedTopic = (hash) => {

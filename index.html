@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/responsive.css">
     <link rel="stylesheet" href="/marketing.css">
+    <link rel="stylesheet" href="/home-motion.css">
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <script type="application/ld+json">
     {
@@ -75,7 +76,7 @@
     }
     </script>
 </head>
-<body class="marketing-page">
+<body class="marketing-page home-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="site-header">
         <div class="container nav-wrap">
@@ -89,7 +90,7 @@
                 <a href="https://app.estateos.yuvathy.in/">Log in ↗</a>
             </nav>
             <a href="#contact" class="button button-small nav-cta">Request a demo</a>
-            <button class="menu-button" id="menu-button" type="button" aria-controls="main-nav" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+            <button class="menu-button" id="menu-button" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
         </div>
     </header>
 
@@ -97,8 +98,8 @@
         <section class="hero" aria-labelledby="hero-title">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="kicker">For the people behind every property</p><h1 id="hero-title">A busy day.<br>A dozen follow-ups.<br><em>You’ve got this.</em></h1>
-                    <p class="hero-intro">Calls, visits, prices, promises. Keep the details in EstateOS, so you can focus on the people looking for their next property.</p>
+                    <p class="kicker">For the people behind every property</p><h1 id="hero-title" data-word-reveal>A busy day.<br>A dozen follow-ups.<br><em>You’ve got this.</em></h1>
+                    <p class="hero-intro" data-rise="120">Calls, visits, prices, promises. Keep the details in EstateOS, so you can focus on the people looking for their next property.</p>
                     <div class="hero-actions">
                         <a href="#contact" class="button">Request a demo <span class="cta-arrow" aria-hidden="true">↗</span></a>
                         <a href="#platform" class="quiet-link">See what a working day looks like <span aria-hidden="true">&darr;</span></a>
@@ -110,7 +111,7 @@
                     </div>
                 </div>
 
-                <div class="preview-shell"><div class="preview-caption"><span>A DAY WITH ESTATEOS</span><span class="live-dot">The next thing to do</span></div><div class="product-window" aria-label="Illustrative EstateOS dashboard preview">
+                <div class="preview-shell" data-rise="80"><div class="preview-caption"><span>A DAY WITH ESTATEOS</span><span class="live-dot">The next thing to do</span></div><div class="product-window" aria-label="Illustrative EstateOS dashboard preview">
                     <div class="window-top">
                         <div class="window-brand"><img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32"><strong>EstateOS</strong></div>
                         <div class="window-tools" aria-hidden="true"><span></span><span></span></div>
@@ -145,11 +146,11 @@
         <section class="section platform" id="platform" aria-labelledby="platform-title">
             <div class="container">
                 <div class="section-heading">
-                    <div><p class="kicker">Sound familiar?</p><h2 id="platform-title">“Did anyone call<br>that buyer back?”</h2></div>
-                    <p>Know what’s available, who spoke to the buyer and what happens next. Without asking the whole team.</p>
+                    <div><p class="kicker">Sound familiar?</p><h2 id="platform-title" data-word-reveal>“Did anyone call<br>that buyer back?”</h2></div>
+                    <p data-rise="110">Know what’s available, who spoke to the buyer and what happens next. Without asking the whole team.</p>
                 </div>
                 <div class="feature-grid">
-                    <article class="feature feature-wide">
+                    <article class="feature feature-wide" data-rise>
                         <div><span class="feature-number">01</span><h3>Is that property still available?</h3><p>Check the price, photos and availability before you call the buyer back.</p></div>
                         <div class="inventory-preview" aria-hidden="true">
                             <div class="inventory-toolbar"><i></i><span></span><span></span></div>
@@ -158,8 +159,8 @@
                             <div class="property-row"><b>Central Square</b><span>4 units</span><em>Draft</em></div>
                         </div>
                     </article>
-                    <article class="feature"><span class="feature-number">02</span><h3>Where did we leave that conversation?</h3><p>Keep their preferences, call notes and next step together. Anyone taking over has the context.</p></article>
-                    <article class="feature feature-dark"><span class="feature-number">03</span><h3>Who needs a call today?</h3><p>Set the follow-up, book the visit and keep the promise you made on the last call.</p></article>
+                    <article class="feature" data-rise><span class="feature-number">02</span><h3>Where did we leave that conversation?</h3><p>Keep their preferences, call notes and next step together. Anyone taking over has the context.</p></article>
+                    <article class="feature feature-dark" data-rise="65"><span class="feature-number">03</span><h3>Who needs a call today?</h3><p>Set the follow-up, book the visit and keep the promise you made on the last call.</p></article>
 
                 </div>
             </div>
@@ -167,7 +168,7 @@
 
         <section class="section capabilities" id="capabilities" aria-labelledby="capabilities-title">
             <div class="container compact-capabilities">
-                <div><p class="kicker">What else is on your plate?</p><h2 id="capabilities-title">There’s room<br>for that, too.</h2><p class="compact-intro">Start with the everyday. Open a topic to see what else EstateOS can help with.</p><a class="quiet-link" href="#contact">Talk through your day with us ↗</a></div>
+                <div><p class="kicker">What else is on your plate?</p><h2 id="capabilities-title" data-word-reveal>There’s room<br>for that, too.</h2><p class="compact-intro" data-rise="100">Start with the everyday. Open a topic to see what else EstateOS can help with.</p><a class="quiet-link" href="#contact">Talk through your day with us ↗</a></div>
                 <div class="question-list">
                     <details id="workflow"><summary>Quotations, bookings &amp; customer updates</summary><p>Prepare quotations, track bookings and post-booking milestones, and give customers a portal to follow their journey.</p></details>
                     <details><summary>A website for your properties</summary><p>Publish a branded storefront with property search and a blog. See how visitors use it with storefront analytics.</p></details>
@@ -182,11 +183,11 @@
         <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
             <div class="container">
                 <div class="section-heading">
-                    <div><p class="kicker">Find your fit</p><h2 id="pricing-title">Try it with the people<br>you work with.</h2></div>
-                    <p>Try the core workflows free for 30 days. Choose a plan once you know what fits.</p>
+                    <div><p class="kicker">Find your fit</p><h2 id="pricing-title" data-word-reveal>Try it with the people<br>you work with.</h2></div>
+                    <p data-rise="110">Try the core workflows free for 30 days. Choose a plan once you know what fits.</p>
                 </div>
                 <div class="pricing-grid">
-                    <article class="pricing-card">
+                    <article class="pricing-card" data-rise>
                         <div class="plan-topline"><span class="plan-icon" aria-hidden="true">P</span><span class="plan-status">30-day trial</span></div>
                         <h3>Pilot</h3>
                         <p class="plan-description">An EstateOS trial for one company admin and one employee.</p>
@@ -196,7 +197,7 @@
                         <a class="pricing-button plan-cta" href="#contact" data-plan="Pilot">Start 30-day trial <span class="cta-arrow" aria-hidden="true">↗</span></a>
                     </article>
 
-                    <article class="pricing-card pricing-card-featured">
+                    <article class="pricing-card pricing-card-featured" data-rise="65">
                         <div class="plan-topline"><span class="plan-icon" aria-hidden="true">E</span><span class="plan-status">Billed annually</span></div>
                         <h3>Essential</h3>
                         <p class="plan-description">For growing real-estate teams, starting with one admin and two employees.</p>
@@ -206,7 +207,7 @@
                         <a class="button plan-cta" href="#contact" data-plan="Essential">Choose Essential <span class="cta-arrow" aria-hidden="true">↗</span></a>
                     </article>
 
-                    <article class="pricing-card">
+                    <article class="pricing-card" data-rise="130">
                         <div class="plan-topline"><span class="plan-icon" aria-hidden="true">E+</span><span class="plan-status">Tailored</span></div>
                         <h3>Enterprise</h3>
                         <p class="plan-description">A custom plan for larger, multi-branch and integration-led operations.</p>
@@ -222,7 +223,7 @@
 
         <section class="section everyday-questions" aria-labelledby="questions-title">
             <div class="container questions-layout">
-                <div class=""><p class="kicker">Before we talk</p><h2 id="questions-title">Before we talk.</h2><p class="questions-intro">Built by Yuvathy Technologies. Here are a few things worth knowing.</p><a class="quiet-link" href="mailto:hello@yuvathy.in?subject=Question%20about%20EstateOS">Ask us something else ↗</a></div>
+                <div><h2 id="questions-title" data-word-reveal>Before we talk.</h2><p class="questions-intro" data-rise="90">Built by Yuvathy Technologies. Here are a few things worth knowing.</p><a class="quiet-link" href="mailto:hello@yuvathy.in?subject=Question%20about%20EstateOS">Ask us something else ↗</a></div>
                 <div class="question-list">
                     <details><summary>We already use Excel and WhatsApp. Where does this fit?</summary><p>You can use EstateOS for shared property records, lead ownership and follow-ups, so those details are easier to find. In a demo, bring an example of how your team works today and we can walk through it together.</p></details>
                     <details><summary>Can we try it with a small team?</summary><p>The Pilot plan is a free 30-day trial for one company admin and one employee, with up to 100 properties. Use it to see how the core workflows fit your day before choosing a paid plan.</p></details>
@@ -236,8 +237,8 @@
             <div class="container contact-card">
                 <div class="contact-intro">
                     <p class="kicker kicker-light">See EstateOS in action</p>
-                    <h2 id="contact-title">Tell us how<br><em>your team works.</em></h2>
-                    <p>What takes the most chasing in your day? Tell us, and we’ll show you how EstateOS could help.</p>
+                    <h2 id="contact-title" data-word-reveal>Tell us how<br><em>your team works.</em></h2>
+                    <p data-rise="100">What takes the most chasing in your day? Tell us, and we’ll show you how EstateOS could help.</p>
                     <div class="contact-channels" aria-label="Direct contact options">
                         <a class="contact-channel" href="mailto:hello@yuvathy.in?subject=EstateOS%20enquiry">
                             <span>Email us</span><strong>hello@yuvathy.in</strong>
@@ -287,5 +288,6 @@
         <div class="container footer-bottom"><span>&copy; <span id="year">2026</span> EstateOS</span><span>EstateOS by Yuvathy Technologies.</span></div>
     </footer>
     <script src="/main.js" defer></script>
+    <script src="/home-motion.js" type="module"></script>
 </body>
 </html>
