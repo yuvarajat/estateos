@@ -103,7 +103,7 @@
         top: calc(7.25rem + var(--stack-offset));
         min-height: 440px;
         margin-inline: calc(26px - var(--stack-offset));
-        box-shadow: 0 14px 32px #24204920;
+        box-shadow: var(--home-stack-shadow);
     }
 
     .pricing-deck .pricing-card:nth-child(2) { --stack-offset: 13px; }
