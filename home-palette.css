@@ -22,14 +22,18 @@
     background: radial-gradient(ellipse, var(--home-glow-cyan), var(--home-glow-violet) 53%, transparent 72%);
 }
 
-.home-page :is(.product-window, .metric-grid article, .day-list) { background: var(--home-surface); border-color: var(--line); }
-.home-page :is(.window-top, .window-nav, .date-chip, .inventory-preview, .day-list) { background: var(--home-soft); border-color: var(--line); }
-.home-page :is(.window-tools span, .day-task + .day-task) { border-color: var(--line); }
-.home-page .window-nav i { background: var(--home-track); }
-.home-page .window-nav i.active, .home-page .live-dot::before { background: var(--green); }
-.home-page :is(.preview-caption, .preview-note, .task-time, .day-task p, .metric-grid small) { color: var(--muted); }
-.home-page .task-type { background: var(--home-cyan); color: var(--home-on-cyan); }
-.home-page .task-type.lilac { background: var(--home-lavender); color: var(--gold); }
+.home-page .dashboard-preview { min-width: 0; max-width: 650px; border-radius: clamp(12px, 2vw, 26px); }
+.dashboard-preview img { display: block; width: 100%; height: auto; border-radius: clamp(7px, 1.5vw, 18px); }
+
+@media (max-width: 650px) {
+    .home-page .hero { padding-block: 112px 48px; }
+    .home-page .hero-grid { gap: 24px; }
+    .home-page .hero .kicker { margin-bottom: 16px; }
+    .home-page .hero h1 { margin-bottom: 18px; }
+    .home-page .hero-intro { margin-bottom: 20px; line-height: 1.65; }
+    .home-page .hero-actions { gap: 12px; margin-bottom: 18px; }
+    .home-page .trust-row { display: flex; gap: 5px 12px; }
+}
 
 .home-page .value-strip { background: var(--home-surface); border-color: var(--line); }
 .home-page .value-grid p { color: var(--muted); }
@@ -44,6 +48,7 @@
 .home-page .feature-wide { background: linear-gradient(125deg, var(--home-surface), var(--home-soft)); }
 .home-page .feature-dark { background: var(--home-lavender); color: var(--ink); }
 .home-page :is(.feature p, .compact-intro, .capability-note, .questions-intro, .integration-options, .enterprise-integration-note) { color: var(--muted); }
+.home-page .inventory-preview { background: var(--home-soft); border-color: var(--line); }
 .home-page .inventory-toolbar i { background: var(--green); }
 .home-page .inventory-toolbar span { background: var(--home-lavender); }
 .home-page .property-row { background: transparent; border-color: var(--line); }
@@ -95,5 +100,6 @@
 }
 
 @media (min-width: 861px) {
+    .home-page .hero { min-height: 0; padding-block: clamp(136px, 11vw, 164px) 80px; }
     .marketing-page.home-page .hero h1 { font-size: clamp(2.25rem, 4.35vw, 3.875rem); }
 }

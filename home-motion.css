@@ -6,20 +6,12 @@
     box-shadow: 0 24px 60px #0008, inset 0 1px #ffffff0a;
 }
 
-.home-page .day-task strong { font-size: 12px; }
-.home-page .day-task p, .home-page .task-time { font-size: 10px; }
-.home-page .task-type { font-size: 9px; }
 .home-page .question-list details[open] > summary { color: var(--ink); }
 .home-page .question-list details > p { font-size: .9375rem; }
 .home-page .skip-link { color: var(--paper); }
 
 @media (max-width: 860px) {
     .home-page .main-nav { overflow-y: auto; align-content: safe center; }
-}
-
-@media (max-width: 380px) {
-    .home-page .day-task { grid-template-columns: 29px minmax(0, 1fr); }
-    .home-page .task-type { display: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
