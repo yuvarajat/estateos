@@ -5,6 +5,25 @@
 .pricing-deck .plan-topline { margin-bottom: 16px; }
 .pricing-deck .plan-description { min-height: 0; margin-bottom: 20px; }
 .pricing-deck .plan-price { min-height: 0; padding-bottom: 16px; }
+.pricing-deck .plan-price-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.plan-price-options > div {
+    padding: 8px clamp(6px, 1vw, 14px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--home-surface);
+}
+
+.plan-price-options dt { margin-bottom: 4px; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+.plan-price-options dd { margin: 0; }
+.pricing-deck .plan-price-options strong { display: block; font-size: clamp(1.375rem, 2.7vw, 2rem); white-space: nowrap; }
+.plan-price-options span { display: block; }
+
 .pricing-deck .plan-summary { margin-block: 16px 6px; }
 .pricing-deck .plan-includes { margin-bottom: 16px; }
 .pricing-deck .plan-includes summary { font-size: .875rem; }
