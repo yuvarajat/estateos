@@ -24,6 +24,65 @@
 .pricing-deck .plan-price-options strong { display: block; font-size: clamp(1.375rem, 2.7vw, 2rem); white-space: nowrap; }
 .plan-price-options span { display: block; }
 
+.plan-billing-switch:not([hidden]) {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 16rem);
+    margin-bottom: 10px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--home-lavender);
+}
+
+.plan-billing-switch::before {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: calc(50% - 3px);
+    border-radius: inherit;
+    background: var(--green);
+    pointer-events: none;
+}
+
+.plan-billing-switch:has([aria-controls="essential-annual-price"][aria-pressed="true"])::before {
+    transform: translateX(100%);
+}
+
+.plan-billing-switch button {
+    position: relative;
+    min-height: 44px;
+    padding: .45rem .5rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.plan-billing-switch button[aria-pressed="true"] { color: var(--home-on-accent); }
+.plan-billing-switch button:focus-visible { z-index: 1; outline: 2px solid var(--green); outline-offset: 3px; }
+
+.pricing-deck .plan-price-options:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
+.plan-price-options:has(> [hidden]) dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.plan-price-options:has(> [hidden]) dd span { margin: 0; font-size: .8125rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .plan-billing-switch::before { transition: transform var(--motion-ui) var(--curve); }
+    .plan-billing-switch button { transition: color var(--motion-ui) var(--curve); }
+    .plan-price-options:has(> [hidden]) > :not([hidden]) dd {
+        animation: billing-price-in var(--motion-ui) var(--curve) both;
+    }
+}
+
+@keyframes billing-price-in {
+    from { opacity: 0; transform: translateY(4px); }
+}
+
 .pricing-deck .plan-summary { margin-block: 16px 6px; }
 .pricing-deck .plan-includes { margin-bottom: 16px; }
 .pricing-deck .plan-includes summary { font-size: .875rem; }

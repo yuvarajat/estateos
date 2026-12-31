@@ -50,3 +50,24 @@ deck.addEventListener("scroll", updateSelection, { passive: true });
 compact.addEventListener("change", syncLayout);
 if ("ResizeObserver" in window) new ResizeObserver(updateSelection).observe(deck);
 syncLayout();
+
+const billingSwitch = deck.querySelector(".plan-billing-switch");
+const billingOptions = [...billingSwitch.querySelectorAll("button")].map(button => ({
+    button,
+    price: document.getElementById(button.getAttribute("aria-controls")),
+}));
+
+function selectBilling(selectedButton) {
+    billingOptions.forEach(({ button, price }) => {
+        const selected = button === selectedButton;
+        button.setAttribute("aria-pressed", String(selected));
+        price.hidden = !selected;
+    });
+}
+
+billingOptions.forEach(({ button }) => {
+    button.addEventListener("click", () => selectBilling(button));
+});
+
+selectBilling(billingOptions[0].button);
+billingSwitch.hidden = false;
