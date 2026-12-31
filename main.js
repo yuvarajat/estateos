@@ -63,20 +63,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let planHighlightTimer;
     let formStatusTimer;
-    document.querySelectorAll(".plan-cta").forEach((button) => {
-        button.addEventListener("click", () => {
-            const plan = button.dataset.plan || "General enquiry";
-            if (demoPlan) demoPlan.value = plan;
-            if (demoForm) {
-                clearTimeout(planHighlightTimer);
-                demoForm.classList.add("plan-selected");
-                planHighlightTimer = window.setTimeout(() => demoForm.classList.remove("plan-selected"), 2400);
-            }
-            if (demoFormTitle) {
-                demoFormTitle.textContent = plan === "Pilot" ? "Start your Pilot trial" : `Enquire about ${plan}`;
-            }
-            if (formStatus) formStatus.textContent = `${plan} selected. Share your details and we’ll take it from here.`;
-        });
+    // Delegation keeps asynchronously loaded plan cards connected to the demo form.
+    document.addEventListener("click", (event) => {
+        const button = event.target.closest?.(".plan-cta");
+        if (!button) return;
+        const plan = button.dataset.plan || "General enquiry";
+        if (demoPlan) demoPlan.value = plan;
+        if (demoForm) {
+            clearTimeout(planHighlightTimer);
+            demoForm.classList.add("plan-selected");
+            planHighlightTimer = window.setTimeout(() => demoForm.classList.remove("plan-selected"), 2400);
+        }
+        if (demoFormTitle) {
+            demoFormTitle.textContent = button.dataset.planModel === "trial" ? `Start your ${plan} trial` : `Enquire about ${plan}`;
+        }
+        if (formStatus) formStatus.textContent = `${plan} selected. Share your details and we’ll take it from here.`;
     });
 
     demoForm?.addEventListener("submit", () => {
