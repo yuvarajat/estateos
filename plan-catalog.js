@@ -5,10 +5,10 @@ const money = (value) => new Intl.NumberFormat("en-IN", { style: "currency", cur
 const numeric = (value) => value !== null && value !== undefined && String(value).trim() !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
 const positiveInteger = (value) => Number.isInteger(numeric(value)) && numeric(value) > 0 ? numeric(value) : null;
 const resourceLabels = { properties: "properties", users: "team seats", employees: "employees", leads: "leads", customers: "customers", appointments: "appointments" };
-const featureLabels = { properties: "Property management", leads: "Lead management", customers: "Customer records", employees: "Employee management", attendance: "Attendance & leave", payroll: "Payroll & payslips", appointments: "Appointments", whatsapp: "WhatsApp integration", instagram: "Instagram integration", custom_domain: "Custom storefront domain", advanced_reports: "Advanced reports", integration_platform: "Integration hub & public API", ai_intelligence: "AI work intelligence", in_app_notifications: "In-app notifications" };
 const words = (value) => String(value).replace(/_/g, " ");
+const featureName = (value) => words(value).replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-export function planModel(plan, index = 0) {
+export function planModel(plan, index = 0, featureCatalog = []) {
     if (!plan || typeof plan.name !== "string" || typeof plan.code !== "string" || !["trial", "per_user", "custom", "flat_rate"].includes(plan.pricing_model)) throw new Error("Invalid plan data");
     const days = positiveInteger(plan.trial_days);
     const minimum = positiveInteger(plan.minimum_users);
@@ -18,7 +18,12 @@ export function planModel(plan, index = 0) {
         const label = resourceLabels[code] || words(code);
         return [{ code, value, text: value === -1 ? `Unlimited ${label}` : `${count(value)} ${label}` }];
     });
-    const features = Object.entries(plan.features || {}).filter(([, enabled]) => enabled === true).map(([code]) => featureLabels[code] || words(code));
+    const featureLabels = new Map((Array.isArray(featureCatalog) ? featureCatalog : [])
+        .filter((feature) => feature && typeof feature.code === "string" && typeof feature.name === "string" && feature.name.trim())
+        .map(({ code, name }) => [code, name]));
+    const features = Object.entries(plan.features || {}).filter(([, enabled]) => enabled === true)
+        .map(([code]) => featureLabels.get(code) || featureName(code))
+        .sort((left, right) => left.localeCompare(right));
     const model = { code: plan.code, name: plan.name, id: `catalog-plan-${index}`, days, minimum, capacity, features, billing: [], offers: [] };
     if (plan.pricing_model === "trial") {
         model.status = days === null ? "Trial details on request" : `${count(days)}-day trial`;
@@ -37,10 +42,14 @@ export function planModel(plan, index = 0) {
         const perUser = plan.pricing_model === "per_user";
         const annual = numeric(plan.checkout ? plan.checkout.annual_unit_amount : plan.price_yearly);
         const monthly = numeric(plan.checkout ? plan.checkout.monthly_unit_amount : plan.price_monthly);
-        // Per-user catalogue terms are annual; monthly Essential billing is a saved opt-in.
-        const monthlyEnabled = plan.checkout ? plan.checkout.monthly_enabled === true : !perUser;
+        // Checkout settings take precedence; otherwise show saved plan billing options.
+        const monthlyEnabled = plan.checkout ? plan.checkout.monthly_enabled === true : true;
         if (annual !== null && annual > 0) model.billing.push({ cycle: "yearly", label: "Annual", amount: annual, primary: money(annual / 12), suffix: perUser ? "per user / month" : "per month", detail: `${money(annual)}${perUser ? " per user" : ""} billed annually` });
         if (monthlyEnabled && monthly !== null && monthly > 0) model.billing.push({ cycle: "monthly", label: "Monthly", amount: monthly, primary: money(monthly), suffix: perUser ? "per user / month" : "per month", detail: "Billed monthly" });
+        if (monthlyEnabled && monthly > 0 && annual > 0 && annual < monthly * 12) {
+            const saving = Math.round((monthly * 12 - annual) * 100) / 100;
+            model.annualSaving = { amount: saving, percent: Math.round(saving / (monthly * 12) * 100), perUser };
+        }
         model.status = model.billing.length > 1 ? "Monthly or annual" : model.billing.length ? model.billing[0].cycle === "yearly" ? "Billed annually" : "Billed monthly" : "Pricing on request";
         model.primary = model.billing[0]?.primary || "Request pricing";
         model.detail = model.billing[0]?.detail || "Contact us for current pricing";
@@ -48,7 +57,6 @@ export function planModel(plan, index = 0) {
         model.cta = `Choose ${model.name}`;
         const checkoutMinimum = positiveInteger(plan.checkout?.minimum_seats);
         model.checkoutMinimum = checkoutMinimum !== null && checkoutMinimum !== minimum ? checkoutMinimum : null;
-        model.monthlyByInvitation = perUser && plan.checkout && !monthlyEnabled;
         model.offers = model.billing.map((option) => ({ "@type": "Offer", name: `${model.name} (${option.label})`, price: String(option.amount), priceCurrency: "INR", description: [option.detail, minimum ? `Minimum ${count(minimum)} users.` : "", ...capacity.map((item) => item.text)].filter(Boolean).join(" ") }));
     }
     model.pricingModel = plan.pricing_model;
@@ -98,7 +106,7 @@ export function planCard(doc, model) {
             prices.append(panel);
         });
         card.append(toggle, prices);
-        if (model.monthlyByInvitation) card.append(el(doc, "p", "plan-availability", "Monthly billing is available by invitation. Contact us to check eligibility."));
+        if (model.annualSaving?.percent > 0) card.append(el(doc, "p", "plan-availability", `Save about ${model.annualSaving.percent}% with annual billing (${money(model.annualSaving.amount)}${model.annualSaving.perUser ? " per user" : ""} each year).`));
     } else {
         const price = el(doc, "div", "plan-price");
         price.append(el(doc, "strong", "", model.primary), el(doc, "span", "", model.detail));
@@ -128,7 +136,7 @@ export function planCard(doc, model) {
 
 export function renderCatalog(doc, payload) {
     if (!payload?.success || !Array.isArray(payload.data?.plans) || payload.data.plans.length > 100) throw new Error("Invalid catalogue response");
-    const models = payload.data.plans.map(planModel);
+    const models = payload.data.plans.map((plan, index) => planModel(plan, index, payload.data.feature_catalog));
     const deck = doc.getElementById("pricing-cards");
     const picker = doc.querySelector(".pricing-picker-buttons");
     deck.replaceChildren(...models.map((model) => planCard(doc, model)));
