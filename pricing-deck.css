@@ -46,7 +46,7 @@
     pointer-events: none;
 }
 
-.plan-billing-switch:has([aria-controls="essential-annual-price"][aria-pressed="true"])::before {
+.plan-billing-switch:has([data-billing-cycle="monthly"][aria-pressed="true"])::before {
     transform: translateX(100%);
 }
 
@@ -84,6 +84,25 @@
 .pricing-deck .plan-price-options:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
 .plan-price-options:has(> [hidden]) dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .plan-price-options:has(> [hidden]) dd span { margin: 0; font-size: .8125rem; }
+
+.pricing-deck .plan-price-options:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.pricing-deck .plan-summary > span { overflow-wrap: anywhere; }
+.pricing-deck .pricing-card { min-width: 0; }
+.pricing-deck .pricing-card h3, .pricing-deck .plan-cta, .pricing-picker button { overflow-wrap: anywhere; white-space: normal; max-width: 100%; }
+.pricing-deck .plan-status { white-space: normal; }
+.pricing-status, .plan-availability { color: var(--muted); font-size: .875rem; }
+.pricing-refresh {
+    min-height: 44px;
+    padding: .45rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--home-surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+.pricing-refresh:disabled { opacity: .6; cursor: wait; }
+.pricing-deck .pricing-grid[aria-busy="true"] { opacity: .7; }
 
 @media (prefers-reduced-motion: no-preference) {
     .plan-billing-switch::before { transition: transform var(--motion-ui) var(--curve); }

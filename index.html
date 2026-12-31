@@ -40,53 +40,25 @@
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" id="dark-palette" href="/theme-dark.css" media="(prefers-color-scheme: dark)">
     <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/pricing-deck.css?v=annual-default">
+    <link rel="stylesheet" href="/pricing-deck.css?v=live-catalog">
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "EstateOS",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "url": "https://estateos.yuvathy.in/",
-        "description": "Real estate CRM and property management software for inventory, leads, follow-ups and team operations.",
-        "provider": {
-            "@type": "Organization",
-            "name": "Yuvathy Technologies",
-            "url": "https://yuvathy.in/",
-            "email": "hello@yuvathy.in",
-            "telephone": "+91-74181-77976"
-        },
-        "offers": [
-            {
-                "@type": "Offer",
-                "name": "Pilot",
-                "price": "0",
-                "priceCurrency": "INR",
-                "description": "Free 14-day EstateOS trial for one company admin and one employee, with up to 25 properties."
-            },
-            {
-                "@type": "Offer",
-                "name": "Essential (monthly billing)",
-                "price": "1799",
-                "priceCurrency": "INR",
-                "description": "₹1,799 per user per month, billed monthly. Minimum three users. Up to 200 properties."
-            },
-            {
-                "@type": "Offer",
-                "name": "Essential (annual billing)",
-                "price": "1499",
-                "priceCurrency": "INR",
-                "description": "₹1,499 per user per month, billed annually. Minimum three users. Up to 200 properties."
-            },
-            {
-                "@type": "Offer",
-                "name": "Enterprise",
-                "description": "Custom annual plan for larger and multi-branch real estate operations, with a custom property limit and website storefront customization."
-            }
-        ]
+    <script id="software-schema" type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EstateOS",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://estateos.yuvathy.in/",
+    "description": "Real estate CRM and property management software for inventory, leads, follow-ups and team operations.",
+    "provider": {
+        "@type": "Organization",
+        "name": "Yuvathy Technologies",
+        "url": "https://yuvathy.in/",
+        "email": "hello@yuvathy.in",
+        "telephone": "+91-74181-77976"
     }
+}
     </script>
 </head>
 <body class="marketing-page home-page">
@@ -192,63 +164,25 @@
             <div class="container pricing-layout">
                 <div class="section-heading">
                     <div><p class="kicker">Find your fit</p><h2 id="pricing-title" data-word-reveal>Try it with the people<br>you work with.</h2></div>
-                    <div><p data-rise="110">Try the core workflows free for 14 days. Choose a plan once you know what fits.</p><p class="pricing-scroll-hint">Scroll to explore the plans</p></div>
+                    <div><p data-rise="110">Explore the core workflows with a plan that fits your team. Current trial terms and capacity appear below.</p><p class="pricing-scroll-hint">Scroll to explore the plans</p></div>
                 </div>
                 <div class="pricing-deck">
                     <div class="pricing-picker" hidden>
                         <p>Swipe or select a plan</p>
-                        <div class="pricing-picker-buttons" role="group" aria-label="Pricing plans">
-                            <button type="button" aria-controls="plan-pilot" aria-current="true">Pilot</button>
-                            <button type="button" aria-controls="plan-essential">Essential</button>
-                            <button type="button" aria-controls="plan-enterprise">Enterprise</button>
-                        </div>
+                        <div class="pricing-picker-buttons" role="group" aria-label="Pricing plans"></div>
                     </div>
-                    <div class="pricing-grid" id="pricing-cards">
-                        <article class="pricing-card" id="plan-pilot" aria-labelledby="pilot-title">
-                            <div class="plan-topline"><span class="plan-icon" aria-hidden="true">P</span><span class="plan-status">14-day trial</span></div>
-                            <h3 id="pilot-title">Pilot</h3>
-                            <p class="plan-description">An EstateOS trial for one company admin and one employee.</p>
-                            <div class="plan-price"><strong>Free</strong><span>14-day trial</span></div>
-                            <div class="plan-summary"><span>1 admin + 1 employee</span><span>Up to 25 properties</span><span>Core workflows</span></div>
-                            <details class="plan-includes"><summary>What’s included</summary><ul><li>Deals</li><li>Lead management</li><li>Customer records</li><li>Employee management</li><li>Property management</li></ul></details>
-                            <a class="pricing-button plan-cta" href="#contact" data-plan="Pilot">Start 14-day trial <span class="cta-arrow" aria-hidden="true">↗</span></a>
-                        </article>
-
-                        <article class="pricing-card pricing-card-featured" id="plan-essential" aria-labelledby="essential-title">
-                            <div class="plan-topline"><span class="plan-icon" aria-hidden="true">E</span><span class="plan-status">Monthly or annual</span></div>
-                            <h3 id="essential-title">Essential</h3>
-                            <p class="plan-description">For growing real-estate teams, starting with one admin and two employees.</p>
-                            <div class="plan-billing-switch" role="group" aria-label="Essential billing period" hidden>
-                                <button type="button" aria-controls="essential-monthly-price" aria-pressed="false">Monthly</button>
-                                <button type="button" aria-controls="essential-annual-price" aria-pressed="true">
-                                    Annual <span class="plan-billing-savings">Save 17%</span>
-                                </button>
-                            </div>
-                            <dl class="plan-price plan-price-options" aria-live="polite" aria-atomic="true">
-                                <div id="essential-monthly-price">
-                                    <dt>Billed monthly</dt>
-                                    <dd><strong><small>&#8377;</small>1,799</strong> <span>per user / month</span></dd>
-                                </div>
-                                <div id="essential-annual-price">
-                                    <dt>Billed annually</dt>
-                                    <dd><strong><small>&#8377;</small>1,499</strong> <span>per user / month</span></dd>
-                                </div>
-                            </dl>
-                            <div class="plan-summary"><span>Minimum 3 users on either option</span><span>1 admin + 2 employees</span><span>Up to 200 properties</span></div>
-                            <details class="plan-includes"><summary>What’s included</summary><ul><li>Deals</li><li>Lead management</li><li>Customer records</li><li>Employee management</li><li>Property management</li></ul></details>
-                            <a class="button plan-cta" href="#contact" data-plan="Essential">Choose Essential <span class="cta-arrow" aria-hidden="true">↗</span></a>
-                        </article>
-
-                        <article class="pricing-card" id="plan-enterprise" aria-labelledby="enterprise-title">
-                            <div class="plan-topline"><span class="plan-icon" aria-hidden="true">E+</span><span class="plan-status">Tailored</span></div>
-                            <h3 id="enterprise-title">Enterprise</h3>
-                            <p class="plan-description">A custom plan for larger, multi-branch and integration-led operations.</p>
-                            <div class="plan-price"><strong>Custom quote</strong><span>Annual commercial agreement</span></div>
-                            <div class="plan-summary"><span>Custom property limit</span><span>Website storefront customization</span><span>Multi-branch operations</span></div>
-                            <details class="plan-includes"><summary>What’s included</summary><ul><li>Deals</li><li>Lead management</li><li>WhatsApp chatbot integration</li><li>AI voice calls — custom integration</li><li>Google Calendar &amp; Outlook Calendar</li><li>Accounting &amp; document-signing integrations</li><li>API &amp; webhooks</li><li>Customer records</li><li>Employee management</li></ul><p class="enterprise-integration-note">Integrations are scoped in your proposal and require provider setup. AI voice calling is a custom integration.</p></details>
-                            <a class="pricing-button plan-cta" href="#contact" data-plan="Enterprise">Talk to sales <span class="cta-arrow" aria-hidden="true">↗</span></a>
+                    <div class="pricing-grid" id="pricing-cards" aria-busy="true">
+                        <article class="pricing-card pricing-fallback">
+                            <div class="plan-topline"><span class="plan-status">EstateOS plans</span></div>
+                            <h3>Find the right plan for your team.</h3>
+                            <p class="plan-description">Trial duration, team seats and property capacity follow the current saved plan.</p>
+                            <p>Contact our team to confirm current availability and commercial terms.</p>
+                            <a class="pricing-button plan-cta" href="#contact">Talk to our team ↗</a>
                         </article>
                     </div>
+                    <p id="pricing-status" class="pricing-status" role="status">Loading current plan details…</p>
+                    <button id="retry-plans" class="pricing-refresh" type="button" hidden>Refresh plan details</button>
+                    <noscript><p>Enable JavaScript to load current trial durations and capacity, or contact our team for the latest terms.</p></noscript>
                     <p class="pricing-footnote">Prices shown exclude applicable taxes. Enterprise terms are agreed through a custom commercial proposal.</p>
                 </div>
             </div>
@@ -259,7 +193,7 @@
                 <div><h2 id="questions-title" data-word-reveal>Before we talk.</h2><p class="questions-intro" data-rise="90">Built by Yuvathy Technologies. Here are a few things worth knowing.</p><a class="quiet-link" href="mailto:hello@yuvathy.in?subject=Question%20about%20EstateOS">Ask us something else ↗</a></div>
                 <div class="question-list">
                     <details><summary>We already use Excel and WhatsApp. Where does this fit?</summary><p>You can use EstateOS for shared property records, lead ownership and follow-ups, so those details are easier to find. In a demo, bring an example of how your team works today and we can walk through it together.</p></details>
-                    <details><summary>Can we try it with a small team?</summary><p>The Pilot plan is a free 14-day trial for one company admin and one employee, with up to 25 properties. Use it to see how the core workflows fit your day before choosing a paid plan.</p></details>
+                    <details><summary>Can we try it with a small team?</summary><p data-trial-summary>Contact us for current trial availability, duration and team capacity. Your selected plan terms are confirmed during onboarding.</p></details>
                     <details><summary>Does every plan include everything on this page?</summary><p>No. Access depends on the plan and each person’s permissions. Messaging providers, integrations and AI enhancements also need configuration. Ask us to confirm the features you need before you choose a plan.</p></details>
                     <details><summary>What happens when I request a demo?</summary><p>The form prepares a WhatsApp message with your contact details and selected plan. You review and send it in WhatsApp, then speak with the Yuvathy team about what you’d like to see.</p></details>
                 </div>
@@ -322,6 +256,7 @@
     </footer>
     <script src="/main.js" defer></script>
     <script src="/home-motion.js" type="module"></script>
-    <script src="/pricing-deck.js?v=annual-default" type="module"></script>
+    <script src="/pricing-deck.js?v=live-catalog" type="module"></script>
+    <script src="/plan-catalog.js?v=1" type="module"></script>
 </body>
 </html>
