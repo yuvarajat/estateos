@@ -28,7 +28,7 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, 16rem);
+    width: min(100%, 19rem);
     margin-bottom: 10px;
     padding: 3px;
     border: 1px solid var(--line);
@@ -52,6 +52,11 @@
 
 .plan-billing-switch button {
     position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+    align-items: center;
+    gap: 2px 6px;
     min-height: 44px;
     padding: .45rem .5rem;
     border: 0;
@@ -61,7 +66,16 @@
     font: inherit;
     font-size: .875rem;
     font-weight: 650;
+    line-height: 1.2;
     cursor: pointer;
+}
+
+.plan-billing-savings {
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: .75rem;
+    white-space: nowrap;
 }
 
 .plan-billing-switch button[aria-pressed="true"] { color: var(--home-on-accent); }

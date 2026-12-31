@@ -69,5 +69,5 @@ billingOptions.forEach(({ button }) => {
     button.addEventListener("click", () => selectBilling(button));
 });
 
-selectBilling(billingOptions[0].button);
+selectBilling(billingSwitch.querySelector('[aria-pressed="true"]'));
 billingSwitch.hidden = false;
